@@ -1,0 +1,50 @@
+{
+  "data_origin": "synthetic_simulation_only",
+  "row_count": 16265,
+  "component_lifecycles": 275,
+  "train_rows": 13212,
+  "test_rows": 3053,
+  "train_component_lifecycles": 220,
+  "test_component_lifecycles": 55,
+  "wear_models": {
+    "extra_trees": {"mae": 4.904012620828999, "rmse": 6.9996359643123, "r2": 0.9377664605988253},
+    "random_forest": {"mae": 4.418442082203197, "rmse": 6.3400742655699585, "r2": 0.9489421781501537}
+  },
+  "selected_wear_model": "random_forest",
+  "wear_rate_models": {
+    "extra_trees": {"mae": 0.7336899460554208, "rmse": 1.1522778973484005, "r2": 0.6957747088527197},
+    "random_forest": {"mae": 0.465510741684877, "rmse": 0.7616456954148944, "r2": 0.8670810700596747}
+  },
+  "selected_rate_model": "random_forest",
+  "per_component_wear_metrics": {
+    "brake_pad": {"mae": 4.688469464311723, "rmse": 6.053458982860714, "r2": 0.9551844665260539},
+    "bucket_tooth": {"mae": 6.423409346768667, "rmse": 8.64898317032151, "r2": 0.902025691699586},
+    "cutting_edge": {"mae": 3.188294113702661, "rmse": 4.401115060973373, "r2": 0.9764270446844514},
+    "sprocket": {"mae": 4.2351002856494695, "rmse": 6.802139689954186, "r2": 0.939921640169773},
+    "track_chain": {"mae": 4.081390011186802, "rmse": 5.772667097987652, "r2": 0.9563145629965977}
+  },
+  "condition_classifiers": {
+    "random_forest": {"accuracy": 0.8244349819849328, "balanced_accuracy": 0.66879546278422, "macro_f1": 0.678760350854555},
+    "extra_trees": {"accuracy": 0.8100229282672781, "balanced_accuracy": 0.6454132190410172, "macro_f1": 0.6388340057442529}
+  },
+  "selected_condition_classifier": "random_forest",
+  "wear_condition_accuracy": 0.8244349819849328,
+  "wear_condition_balanced_accuracy": 0.66879546278422,
+  "wear_condition_macro_f1": 0.678760350854555,
+  "wear_condition_report": {
+    "Normal": {"precision": 0.9482288828337875, "recall": 0.9544706527701591, "f1-score": 0.9513395297977036, "support": 1823.0},
+    "Moderate Wear": {"precision": 0.7123098201936376, "recall": 0.7274011299435028, "f1-score": 0.7197763801537387, "support": 708.0},
+    "Severe Wear": {"precision": 0.4752186588921283, "recall": 0.5241157556270096, "f1-score": 0.4984709480122324, "support": 311.0},
+    "Critical": {"precision": 0.6513157894736842, "recall": 0.46919431279620855, "f1-score": 0.5454545454545454, "support": 211.0},
+    "accuracy": 0.8244349819849328,
+    "macro avg": {"precision": 0.6967682878483094, "recall": 0.66879546278422, "f1-score": 0.678760350854555, "support": 3053.0},
+    "weighted avg": {"precision": 0.8248140322952798, "recall": 0.8244349819849328, "f1-score": 0.8234552944293396, "support": 3053.0}
+  },
+  "classification_labels": ["Normal", "Moderate Wear", "Severe Wear", "Critical"],
+  "classification_confusion_matrix": [[1740, 83, 0, 0], [95, 515, 90, 8], [0, 103, 163, 45], [0, 22, 90, 99]],
+  "regression_threshold_condition_accuracy": 0.827382902063544,
+  "rul_constant_profile_metrics": {"mae": 365.58508135486863, "rmse": 483.82656659077475, "r2": 0.7800267850798641},
+  "rul_scored_rows": 1930,
+  "rul_evaluation_method": "RUL = (100 - predicted wear % of limit) / predicted current wear-rate (% of limit per 100 h) x 100 h; scored only for held-out trajectories with an observed limit crossing.",
+  "note": "Metrics measure fit to the synthetic simulator distribution; they are not field-performance claims. Classification and regression outputs are separate models and can disagree."
+}
